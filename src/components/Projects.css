@@ -1,0 +1,262 @@
+.featured-project {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 3rem;
+  margin-bottom: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.featured-project::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: slideDown 2s ease infinite;
+}
+
+@keyframes slideDown {
+  0% {
+    top: -100%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+.featured-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.project-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  font-weight: 700;
+  color: rgba(201, 168, 76, 0.1);
+  line-height: 1;
+}
+
+.featured-content > *:nth-child(n + 2) {
+  grid-column: 2;
+}
+
+.project-title {
+  font-size: 2.5rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.project-category {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  padding: 0.4rem 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-description {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text2);
+  margin-bottom: 1.5rem;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.tech-pill {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  border-radius: 0;
+}
+
+.project-link {
+  color: var(--gold);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.project-link:hover {
+  color: var(--gold-light);
+  transform: translateX(8px);
+}
+
+.featured-spacer {
+  grid-column: 2;
+}
+
+/* Projects Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.project-card {
+  background: var(--bg2);
+  padding: 2rem;
+  border-radius: 0;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: var(--bg3);
+  transition: width 0.4s ease;
+  z-index: 0;
+}
+
+.project-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.project-card:hover::before {
+  width: 100%;
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.project-number-small {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: rgba(201, 168, 76, 0.1);
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.project-title-small {
+  font-size: 1.5rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.project-category-small {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.project-desc-small {
+  font-size: 0.95rem;
+  color: var(--text2);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.project-tech-small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tech-pill-small {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 0;
+}
+
+.project-link-small {
+  color: var(--gold);
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.project-link-small:hover {
+  color: var(--gold-light);
+  transform: translateX(6px);
+}
+
+@media (max-width: 900px) {
+  .featured-project {
+    padding: 2rem;
+  }
+
+  .featured-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .featured-content > *:nth-child(n + 2) {
+    grid-column: 1;
+  }
+
+  .project-number {
+    font-size: 3rem;
+  }
+
+  .project-title {
+    font-size: 1.75rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .featured-project {
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .project-number {
+    font-size: 2rem;
+  }
+
+  .project-title {
+    font-size: 1.35rem;
+  }
+
+  .project-number-small {
+    font-size: 1.75rem;
+  }
+
+  .project-title-small {
+    font-size: 1.1rem;
+  }
+
+  .project-card {
+    padding: 1.5rem;
+  }
+}

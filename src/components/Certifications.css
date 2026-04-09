@@ -1,0 +1,74 @@
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.cert-item {
+  background: var(--bg2);
+  padding: 2rem;
+  border-radius: 0;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.cert-item:hover {
+  border-color: var(--gold);
+  background: rgba(201, 168, 76, 0.03);
+}
+
+.cert-diamond {
+  width: 24px;
+  height: 24px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  margin: 0 auto 1rem;
+  box-shadow: 0 0 12px rgba(201, 168, 76, 0.3);
+}
+
+.cert-item h4 {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.cert-year {
+  font-size: 0.85rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+}
+
+.cert-desc {
+  font-size: 0.85rem;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .certifications-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .cert-item {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .certifications-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .cert-item {
+    padding: 1.25rem;
+  }
+
+  .cert-item h4 {
+    font-size: 0.95rem;
+  }
+}

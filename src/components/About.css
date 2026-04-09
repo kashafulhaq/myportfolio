@@ -1,0 +1,167 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.about-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.highlight-card {
+  background: var(--bg2);
+  padding: 2rem;
+  border-radius: 0;
+  transition: all 0.3s ease;
+}
+
+.highlight-card h4 {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.highlight-card p {
+  font-size: 0.9rem;
+  color: var(--text2);
+}
+
+.highlight-card:hover {
+  border-color: var(--gold);
+  background: rgba(201, 168, 76, 0.03);
+}
+
+.about-right {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.bio-text {
+  position: relative;
+  padding-bottom: 2rem;
+}
+
+.bio-text p {
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+.experience-timeline {
+  position: relative;
+}
+
+.timeline-title {
+  font-size: 1.25rem;
+  color: var(--text);
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.timeline-marker {
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: relative;
+  top: 6px;
+  flex-shrink: 0;
+}
+
+.timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 28px;
+  width: 2px;
+  height: 60px;
+  background: var(--border);
+}
+
+.timeline-content {
+  flex: 1;
+}
+
+.timeline-date {
+  font-size: 0.85rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.timeline-content h5 {
+  font-size: 1rem;
+  color: var(--text);
+  margin: 0.4rem 0;
+}
+
+.timeline-company {
+  font-size: 0.9rem;
+  color: var(--text2);
+  margin-bottom: 0.3rem;
+}
+
+.timeline-desc {
+  font-size: 0.85rem;
+  color: var(--text3);
+  margin-top: 0.3rem;
+}
+
+.section-title {
+  font-size: 3.5rem;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-grid {
+    gap: 2rem;
+  }
+
+  .highlights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .highlight-card {
+    padding: 1.5rem;
+  }
+
+  .timeline-item {
+    gap: 1.5rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+}
